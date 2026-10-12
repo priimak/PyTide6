@@ -2,7 +2,7 @@ from collections.abc import Callable
 from typing import Self
 
 from PySide6.QtCore import QEvent, Qt
-from PySide6.QtGui import QDoubleValidator, QKeyEvent, QValidator
+from PySide6.QtGui import QDoubleValidator, QFont, QKeyEvent, QValidator
 from PySide6.QtWidgets import QLabel, QLineEdit, QStyle
 from sprats.collections import Variable
 
@@ -26,6 +26,7 @@ class LineEdit(QLineEdit):
         with_min_width_for_text: str | None = None,
         reactive_variable: Variable | None = None,
         suppress_keys: list[int] | None = None,
+        font: QFont | None = None,
     ):
         """
         Enhancement class over `QLineEdit` in that many of common properties can be set directly in the constructor.
@@ -54,10 +55,14 @@ class LineEdit(QLineEdit):
             ignored `on_text_change` argument. Text of the LineEdit set to the content of `reactive_variable` and
             bidirectional callbacks are established between instance of this `LineEdit` and `reactive_variable`.
         :param suppress_keys: list of keys to suppress when `keyPressEvent(...)` is called.
+        :param font: font of the LineEdit
         """
         super().__init__(text)
 
         self.text_changed_callbacks: list[Callable[[str], None]] = [on_text_change]
+        
+        if font is not None:
+            self.setFont(font)
 
         if min_width is not None:
             self.setMinimumWidth(min_width)
