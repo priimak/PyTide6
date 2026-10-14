@@ -6,7 +6,7 @@ dynamic = ["version"]
 requires-python = ">=3.13"
 dependencies = [
     "pyside6>=6.9",
-    "sprats @ git+https://github.com/priimak/sprats.git@v0.8.1",
+    "sprats @ git+https://github.com/priimak/sprats.git@v0.9.0",
 ]
 
 [build-system]
