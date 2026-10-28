@@ -97,7 +97,7 @@ class LineEdit(QLineEdit):
             self.setMinimumWidth(width_for(with_min_width_for_text))
 
         if with_max_width_for_text is not None:
-            self.setMinimumWidth(width_for(with_max_width_for_text))
+            self.setMaximumWidth(width_for(with_max_width_for_text))
 
         if reactive_variable is not None:
             self.setText(reactive_variable.str_value())
