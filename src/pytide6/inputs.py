@@ -24,6 +24,7 @@ class LineEdit(QLineEdit):
         on_key_enter: Callable[[str], None] | None = None,
         with_fixed_width_for_text: str | None = None,
         with_min_width_for_text: str | None = None,
+        with_max_width_for_text: str | None = None,
         reactive_variable: Variable | None = None,
         suppress_keys: list[int] | None = None,
         font: QFont | None = None,
@@ -51,6 +52,8 @@ class LineEdit(QLineEdit):
             current font and both minimum and maximum width in pixels for LineEdit widget is set to this value.
         :param with_min_width_for_text: if provided then with width in pixels if computed for this text and a
             current font and minimum width in pixels for LineEdit widget is set to this value.
+        :param with_max_width_for_text: if provided then with width in pixels if computed for this text and a
+            current font and maximum width in pixels for LineEdit widget is set to this value.
         :param reactive_variable: if provided, then content of `text` in constructor is ignored. Also
             ignored `on_text_change` argument. Text of the LineEdit set to the content of `reactive_variable` and
             bidirectional callbacks are established between instance of this `LineEdit` and `reactive_variable`.
@@ -60,7 +63,7 @@ class LineEdit(QLineEdit):
         super().__init__(text)
 
         self.text_changed_callbacks: list[Callable[[str], None]] = [on_text_change]
-        
+
         if font is not None:
             self.setFont(font)
 
@@ -82,17 +85,19 @@ class LineEdit(QLineEdit):
         self.__on_key_enter = on_key_enter
         self.__suppress_keys = [] if suppress_keys is None else suppress_keys
 
-        if with_fixed_width_for_text is not None:
-            char_width = self.fontMetrics().horizontalAdvance(with_fixed_width_for_text)
+        def width_for(txt: str):
+            char_width = self.fontMetrics().horizontalAdvance(txt)
             frame_width = self.style().pixelMetric(QStyle.PixelMetric.PM_DefaultFrameWidth, None, self)
-            total_width = char_width + (frame_width * 4) + 6
-            self.setFixedWidth(total_width)
+            return char_width + (frame_width * 4) + 6
+
+        if with_fixed_width_for_text is not None:
+            self.setFixedWidth(width_for(with_fixed_width_for_text))
 
         if with_min_width_for_text is not None:
-            char_width = self.fontMetrics().horizontalAdvance(with_min_width_for_text)
-            frame_width = self.style().pixelMetric(QStyle.PixelMetric.PM_DefaultFrameWidth, None, self)
-            total_width = char_width + (frame_width * 4) + 6
-            self.setMinimumWidth(total_width)
+            self.setMinimumWidth(width_for(with_min_width_for_text))
+
+        if with_max_width_for_text is not None:
+            self.setMinimumWidth(width_for(with_max_width_for_text))
 
         if reactive_variable is not None:
             self.setText(reactive_variable.str_value())
