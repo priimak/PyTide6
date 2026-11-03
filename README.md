@@ -2,10 +2,18 @@
 
 # PyTide6
 
+[![License - MIT](https://img.shields.io/badge/License-MIT-blue)](https://github.com/priimak/PyTide6/blob/master/LICENSE)
+
 Sidekick library to [PySide6](https://wiki.qt.io/Qt_for_Python). It can be used side by side with PySide6 where
 appropriate. PyTide6 contains many extensions to classis PySide6 classes with intent to make this use more
 intuitive and compact. For example, you could use class `VBoxLayout` instead of `QVBoxLayout`, `CheckBox` instead
 of `QCheckBox` and so on.
+
+To add this library to your application do
+
+```shell
+uv add git+https://github.com/priimak/PyTide6.git@v0.25.2
+```
 
 Below you can see example of creating `AboutDialog` using just the PySide6 classes vs. PyTide6.
 
