@@ -1,4 +1,4 @@
-![](./docs/images/waves.jpg)
+![](./docs/images/waves.png)
 
 # PyTide6
 
