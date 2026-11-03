@@ -11,6 +11,7 @@ Below you can see example of creating `AboutDialog` using just the PySide6 class
 
 ### PySide6
 ```python
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QDialog, QLabel, QPushButton, QHBoxLayout, QVBoxLayout, QWidget
 
 class AboutDialog(QDialog):
@@ -39,6 +40,6 @@ class AboutDialog(Dialog):
         super().__init__(parent, windowTitle="About", modal=True)
         self.setLayout(VBoxLayout([
             W(Label("About dialog"), stretch=1, alignment=Qt.AlignmentFlag.AlignTop),
-            HBoxPanel([W(PushButton("Ok", on_clicked=self.close), alignment=Qt.AlignmentFlag.AlignRight)]),
+            HBoxPanel([W(PushButton("Ok", on_clicked=self.close), alignment=Qt.AlignmentFlag.AlignRight)])
         ]))
 ```
