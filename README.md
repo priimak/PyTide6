@@ -1,3 +1,5 @@
+![](./docs/images/waves.jpg)
+
 # PyTide6
 
 Sidekick library to [PySide6](https://wiki.qt.io/Qt_for_Python). It can be used side by side with PySide6 where
@@ -7,13 +9,7 @@ of `QCheckBox` and so on.
 
 Below you can see example of creating `AboutDialog` using just the PySide6 classes vs. PyTide6.
 
-<table>
-<thead>
-<th> PySide6 </th> <th> PyTide6 </th>
-</thead>
-<tr>
-<td style="vertical-align: top;">
-
+### PySide6
 ```python
 from PySide6.QtWidgets import QDialog, QLabel, QPushButton, QVBoxLayout
 
@@ -28,9 +24,7 @@ class AboutDialog(QDialog):
         layout.addWidget(ok_button)
 ```
 
-</td>
-<td style="vertical-align: top;">
-
+### PyTide6
 ```python
 from pytide6 import Dialog, Label, PushButton, VBoxLayout
 
@@ -42,7 +36,3 @@ class AboutDialog(Dialog):
             PushButton("Ok", on_clicked=self.close)
         ]))
 ```
-
-</td>
-</tr>
-</table>
