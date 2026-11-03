@@ -1,12 +1,12 @@
 [project]
 name = "pytide6"
-description = "Sidekick library to PySide6 making it easier and more compact to use and providing set of higher level functions."
+description = "Sidekick library to PySide6 making it easier and more compact to use."
 readme = "README.md"
 dynamic = ["version"]
 requires-python = ">=3.13"
 dependencies = [
     "pyside6>=6.9",
-    "sprats @ git+https://github.com/priimak/sprats.git@v0.9.0",
+    "sprats",
 ]
 
 [build-system]
@@ -30,6 +30,9 @@ select = [
     "B", # flake8-bugbear
     "I", # isort
 ]
+
+[tool.uv.sources]
+sprats = { git = "https://github.com/priimak/sprats.git", rev = "v0.10.1" }
 
 [dependency-groups]
 dev = [
