@@ -32,7 +32,7 @@ select = [
 ]
 
 [tool.uv.sources]
-sprats = { git = "https://github.com/priimak/sprats.git", rev = "v0.11.0" }
+sprats = { git = "https://github.com/priimak/sprats.git", rev = "v0.11.1" }
 
 [dependency-groups]
 dev = [

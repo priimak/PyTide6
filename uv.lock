@@ -253,7 +253,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "pyside6", specifier = ">=6.9" },
-    { name = "sprats", git = "https://github.com/priimak/sprats.git?rev=v0.11.0" },
+    { name = "sprats", git = "https://github.com/priimak/sprats.git?rev=v0.11.1" },
 ]
 
 [package.metadata.requires-dev]
@@ -301,8 +301,8 @@ wheels = [
 
 [[package]]
 name = "sprats"
-version = "0.11.0"
-source = { git = "https://github.com/priimak/sprats.git?rev=v0.11.0#331ecd4d7647624006771558b025e0eef6d09d21" }
+version = "0.11.1"
+source = { git = "https://github.com/priimak/sprats.git?rev=v0.11.1#d388ae41d53672936b516cd4a0d8f2c6a3221f7a" }
 dependencies = [
     { name = "pydantic" },
 ]
