@@ -1,6 +1,7 @@
 from PySide6.QtCore import QByteArray
 from PySide6.QtWidgets import QWidget
-from sprats.config.app_state import AppState
+
+from pytide6.config import AppState
 
 
 def set_geometry(

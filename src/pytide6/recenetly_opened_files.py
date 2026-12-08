@@ -1,8 +1,8 @@
 from pathlib import Path
 
 from PySide6.QtWidgets import QMenu
-from sprats.config.app_persist import AppPersistence
 
+from pytide6.config import AppPersistence
 from pytide6.open_file_protocol import FileOpener
 
 
@@ -11,7 +11,6 @@ def init_last_opened_menu(
 ) -> None:
     recently_opened_menu.clear()
     for file in app_persistence.state.get_value("last_opened_files", []):
-
         def f(file_name: str):
             return lambda: file_opener.open_file(f"{file_name}")
 

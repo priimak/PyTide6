@@ -5,8 +5,8 @@ readme = "README.md"
 dynamic = ["version"]
 requires-python = ">=3.13"
 dependencies = [
+    "pydantic>=2.14.4",
     "pyside6>=6.9",
-    "sprats",
 ]
 
 [build-system]
@@ -30,9 +30,6 @@ select = [
     "B", # flake8-bugbear
     "I", # isort
 ]
-
-[tool.uv.sources]
-sprats = { git = "https://github.com/priimak/sprats.git", rev = "v0.11.1" }
 
 [dependency-groups]
 dev = [

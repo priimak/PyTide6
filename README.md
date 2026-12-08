@@ -5,7 +5,7 @@
 [![License - MIT](https://img.shields.io/badge/License-MIT-blue)](https://github.com/priimak/PyTide6/blob/master/LICENSE)
 
 Sidekick library to [PySide6](https://wiki.qt.io/Qt_for_Python). It can be used side by side with PySide6 where
-appropriate. PyTide6 contains many extensions to classic PySide6 classes with intent to make this use more
+appropriate. PyTide6 contains many extensions to classic PySide6 classes with intent to make their use more
 intuitive and compact. For example, you could use class `VBoxLayout` instead of `QVBoxLayout`, `CheckBox` instead
 of `QCheckBox` and so on.
 
