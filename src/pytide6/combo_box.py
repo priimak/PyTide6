@@ -3,7 +3,8 @@ from typing import override
 
 from PySide6.QtGui import QFocusEvent
 from PySide6.QtWidgets import QComboBox
-from sprats.collections import Variable
+
+from pytide6.collections import Variable
 
 
 class ComboBox[T](QComboBox):

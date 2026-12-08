@@ -4,8 +4,8 @@ from typing import Self
 from PySide6.QtCore import QEvent, Qt
 from PySide6.QtGui import QDoubleValidator, QFont, QKeyEvent, QValidator
 from PySide6.QtWidgets import QLabel, QLineEdit, QStyle
-from sprats.collections import Variable
 
+from pytide6.collections import Variable
 from pytide6.layout import HBoxLayout
 from pytide6.panel_widget import Panel
 
@@ -115,7 +115,7 @@ class LineEdit(QLineEdit):
         Sets `text` LineEdit content. This function differs from default one present in `QLineText` in that it is
         a NO-OP if `text` is `not None` and it does not differ from content currently held in `LineText`. Otherwise,
         `text` is set to be a content of `LineEdit` and it clears the selection, clears the undo/redo history, moves
-        the cursor to the end of the line, and resets the modified property to `False`. When set `text` is truncated to
+        the cursor to the end of the line, and resets the modified property to `False`. When set, `text` is truncated to
         `LineEdit::maxLength()`.
         """
         if text is None or self.text() != text:

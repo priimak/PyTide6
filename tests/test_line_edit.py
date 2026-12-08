@@ -1,7 +1,7 @@
 from PySide6.QtCore import Qt
 from pytestqt.qtbot import QtBot
-from sprats.collections import Variable
 
+from pytide6.collections import Variable
 from pytide6.inputs import LineEdit
 
 

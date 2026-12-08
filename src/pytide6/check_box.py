@@ -1,7 +1,8 @@
 from collections.abc import Callable
 
 from PySide6.QtWidgets import QCheckBox
-from sprats.collections import Variable
+
+from pytide6.collections import Variable
 
 
 class CheckBox(QCheckBox):

@@ -1,9 +1,9 @@
 import re
 
 import pytest
-from sprats.collections import Variable
 
 from pytide6 import ComboBox
+from pytide6.collections import Variable
 
 
 def test_combo_box_invalid_current_selection(qtbot):

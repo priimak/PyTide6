@@ -20,6 +20,20 @@ class PushButton(QPushButton):
         tool_tip: str | None = None,
         respond_to_enter_and_return_keys: bool = True,
     ):
+        """
+        Class to be used instead of QPushButton.
+
+        :param text:
+        :param parent:
+        :param on_clicked: if provided, then this function is connected to QPushButton::clicked signal
+        :param auto_default: if provided, then call QPushButton::setAutoDefault(auto_default)
+        :param style_sheet: if provided, then call QPushButton::setStyleSheet(style_sheet)
+        :param cursor: if provided, then call QPushButton::setCursor(cursor)
+        :param enabled: passed to call QPushButton.setEnabled(enabled)
+        :param tool_tip: if provided, then call QPushButton::setToolTip(tool_tip)
+        :param respond_to_enter_and_return_keys: if True, then pressing Enter or Return will
+            also emit QPushButton::clicked signal
+        """
         super().__init__(text, parent)
         self.__respond_to_enter_and_return_keys = respond_to_enter_and_return_keys
         if on_clicked is not None:
