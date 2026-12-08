@@ -14,11 +14,6 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
 
-    - name: Install system graphics libraries
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y libegl1 libgl1 libglib2.0-0
-
     - name: Set up uv
       uses: astral-sh/setup-uv@v5
       with:
@@ -38,5 +33,7 @@ jobs:
       run: uv sync --frozen
 
     - name: Run tests
+      env:
+        QT_QPA_PLATFORM: offscreen
       run: uv run pytest
 
