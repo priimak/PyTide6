@@ -9,6 +9,9 @@ dependencies = [
     "pyside6>=6.9",
 ]
 
+[project.urls]
+Repository = "https://github.com/priimak/PyTide6"
+
 [build-system]
 requires = ["setuptools", "wheel", "setuptools-git-versioning"]
 build-backend = "setuptools.build_meta"
