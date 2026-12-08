@@ -3,6 +3,7 @@
 # PyTide6
 
 [![License - MIT](https://img.shields.io/badge/License-MIT-blue)](https://github.com/priimak/PyTide6/blob/master/LICENSE)
+[![PyPI Latest Release](https://img.shields.io/pypi/v/pytide6.svg)](https://pypi.org/project/pytide6/)
 [![pytest](https://github.com/priimak/PyTide6/actions/workflows/test.yml/badge.svg)](https://github.com/priimak/PyTide6/actions/workflows/test.yml)
 
 Sidekick library to [PySide6](https://wiki.qt.io/Qt_for_Python). It can be used side by side with PySide6 where
