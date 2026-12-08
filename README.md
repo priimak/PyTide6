@@ -17,7 +17,7 @@ library and use that instead and if does not have, then simply continue using cl
 To add this library to your application do
 
 ```shell
-uv add https://github.com/priimak/PyTide6.git
+uv add pytide6
 ```
 
 Below you can see example of creating `AboutDialog` using just the PySide6 classes vs. PyTide6.
