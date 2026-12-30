@@ -84,6 +84,8 @@ class ComboBox[T](QComboBox):
                     )
                 self.setCurrentText(current_selection)
             case int():
+                if not 0 <= current_selection < len(valid_items):
+                    raise ValueError("Invalid current selection index")
                 self.setCurrentIndex(current_selection)
             case Variable():
                 current_selection = current_selection.str_value()
@@ -94,9 +96,6 @@ class ComboBox[T](QComboBox):
                 self.setCurrentText(current_selection)
 
         if reactive_variable is not None:
-            reactive_variable.register_value_change_callback(
-                lambda v: self.setCurrentText(reactive_variable.serializer(v))
-            )
             if reactive_variable.valid_values_str() is not None and valid_items != reactive_variable.valid_values_str():
                 raise ValueError("Possible values set is not compatible with valid_values in the reactive_variable")
             elif current_selection is None:
@@ -109,16 +108,16 @@ class ComboBox[T](QComboBox):
                     )
 
             if self.currentText() != reactive_variable.str_value():
+                previous_value = reactive_variable.value
                 reactive_variable.set_from_str(self.currentText())
+                # Conversion can change the displayed text before the callback is connected.
+                if previous_value != reactive_variable.value:
+                    self.setCurrentText(reactive_variable.str_value())
 
+            reactive_variable.register_value_change_callback(
+                lambda v: self.setCurrentText(reactive_variable.serializer(v))
+            )
             self.change_callbacks.append(reactive_variable.set_from_str)
-
-        if (
-            current_selection is not None
-            and isinstance(current_selection, int)
-            and (current_selection < 0 or current_selection >= len(valid_items))
-        ):
-            raise ValueError("Invalid current selection index")
 
         self.on_focus = on_focus
 
