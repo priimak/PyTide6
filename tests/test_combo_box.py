@@ -23,6 +23,46 @@ def test_combo_box_invalid_current_selection(qtbot):
     assert ComboBox(items=["1", "3", "5", "11"], current_selection=3).currentText() == "11"
 
 
+@pytest.mark.parametrize("index", [-1, 2])
+def test_failed_initialization_with_invalid_index(qtbot, index):
+    changes = []
+    variable = Variable("A", on_value_change=changes.append)
+    with pytest.raises(ValueError, match="Invalid current selection index"):
+        ComboBox(items=["A", "B"], current_selection=index, reactive_variable=variable)
+
+    assert variable.value == "A"
+    assert changes == []
+    variable.set_value("C")
+    assert changes == ["C"]
+
+
+def test_failed_initialization_with_incompatible_items(qtbot):
+    variable = Variable("A", valid_values=["A", "B", "C"])
+    with pytest.raises(ValueError, match="Possible values set is not compatible"):
+        ComboBox(items=["A", "B"], reactive_variable=variable)
+
+    # The failed ComboBox must not reject a later change to a valid value.
+    variable.set_value("C")
+    assert variable.value == "C"
+
+
+def test_failed_initialization_with_non_numeric_selection(qtbot):
+    variable = Variable(1)
+    with pytest.raises(ValueError):
+        ComboBox(items=["1", "two"], current_selection="two", reactive_variable=variable)
+
+    variable.set_value(2)
+    assert variable.value == 2
+
+
+def test_combo_box_initial_selection_converted_by_variable(qtbot):
+    variable = Variable(1)
+    combo_box = ComboBox(items=["1", "02", "2"], current_selection="02", reactive_variable=variable)
+    qtbot.addWidget(combo_box)
+    assert variable.value == 2
+    assert combo_box.currentText() == "2"
+
+
 def test_combo_box_no_valid_items(qtbot):
     with pytest.raises(
         ValueError,
